@@ -17,9 +17,9 @@ Panel üzerinden şirket, kişi, e-posta veya telefonla arama yapılabilir. Duru
 ## Vercel kurulumu
 
 1. Depoyu Vercel'de Next.js projesi olarak içe aktarın.
-2. Production ortamına kalıcı PostgreSQL bağlantısını `DATABASE_URL` olarak ekleyin. İlk bağlantıda tablo otomatik oluşturulur. Bağlantı rolünün tablo oluşturabilmesi gerekir.
+2. Production ortamına kalıcı PostgreSQL bağlantısını `DATABASE_URL` olarak ekleyin. Vercel Marketplace üzerinden Neon'u varsayılan `STORAGE` önekiyle bağladıysanız uygulama `STORAGE_DATABASE_URL` değişkenini de kullanabilir. İlk bağlantıda tablo otomatik oluşturulur. Bağlantı rolünün tablo oluşturabilmesi gerekir.
 3. `ADMIN_PASSWORD` değişkenini ekleyin. Entegrasyon kullanılacaksa ayrıca en az 24 karakterlik rastgele bir `LEAD_API_TOKEN` ekleyin.
-4. Deploy sonrası ana sayfadan bir test talebi gönderin ve `/panel` üzerinden kaydı doğrulayın.
+4. Ortam değişkenlerini ekledikten sonra yeni bir Production dağıtımı yapın. Canlı form [form.ersurer.com](https://form.ersurer.com) adresinde. Test talebi gönderin, [yönetim paneline](https://form.ersurer.com/panel) yönetici parolasıyla giriş yapın ve kaydı **Satış talepleri** listesinde doğrulayın.
 
 ## Retell veya başka bir sesli asistan
 
