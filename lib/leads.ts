@@ -26,10 +26,11 @@ const runtime = globalThis as typeof globalThis & { ersurerDatabase?: Promise<Da
 
 async function connect(): Promise<Database> {
   let db: Database
-  if (process.env.DATABASE_URL) {
-    db = new Pool({ connectionString: process.env.DATABASE_URL, max: 3, connectionTimeoutMillis: 5000 })
+  const connectionString = process.env.DATABASE_URL || process.env.STORAGE_DATABASE_URL
+  if (connectionString) {
+    db = new Pool({ connectionString, max: 3, connectionTimeoutMillis: 5000 })
   } else {
-    if (process.env.VERCEL) throw new Error('DATABASE_URL is required')
+    if (process.env.VERCEL) throw new Error('DATABASE_URL or STORAGE_DATABASE_URL is required')
     const { PGlite } = await import('@electric-sql/pglite')
     db = new PGlite('.data')
   }
