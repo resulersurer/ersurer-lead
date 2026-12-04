@@ -1,5 +1,4 @@
 import { ArrowDown, ArrowUpRight, AudioLines, CalendarCheck, Headphones, PhoneIncoming, Workflow } from 'lucide-react'
-import Link from 'next/link'
 import Brand from './brand'
 import DemoForm from './demo-form'
 
@@ -38,6 +37,6 @@ export default function Home() {
         <div className="solution-grid">{solutions.map(({icon: Icon, title, text}) => <article key={title}><span className="signal-icon"><Icon size={20} /></span><h3>{title}</h3><p>{text}</p></article>)}</div>
       </div></section>
     </main>
-    <footer className="shell footer"><Brand /><Link href="/panel">Yönetim paneli <ArrowUpRight size={15} /></Link></footer>
+    <footer className="shell footer"><Brand /></footer>
   </>
 }
